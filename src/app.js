@@ -6,7 +6,12 @@ const meetingSchema = new mongoose.Schema({
   id: { type: Number, required: true },
   description: { type: String, required: true },
   location: { type: String, required: true },
-  meetingDate: { type: Date, min: '2026-9-22', max: '2026-10-06' },
+  meetingDate: {
+    type: Date,
+    required: true,
+    min: [()=> new Date(), 'Date cannot be in the past'],
+    max:[()=> new Date(Date.now() + 14 * 24 * 60 * 60 * 1000), 'Date canot be more than 2 weeks away']
+  },
   status: { type: String, default: 'Upcoming' },
   meetingFinishedAt: { type: Date, default: null }
 }, { timestamps: true })
@@ -17,7 +22,7 @@ app.use(express.json())
 
 let meetings = [{}]
 
-let nextId = 2
+let nextId = 1
 
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok' })
@@ -76,7 +81,7 @@ app.patch('/meetings/:id', async (req, res) => {
 // DELETE meeting
 app.delete('/meetings/:id', async (req, res) => {
   try {
-    const meeting = await Meeting.findOneAndDelete({ id: req.params.id })
+    const meeting = await Meeting.findOneAndDelete({ id:req.params.id })
     if (!meeting) {
       return res.status(404).json({ error: 'Meeting Not Found' })
     }
@@ -85,5 +90,12 @@ app.delete('/meetings/:id', async (req, res) => {
     res.status(500).json({ error: error.message })
   }
 })
-
+// PUT
+app.put('/meetings/:id',(req,res)=>{
+  const userId = parseInt(req.params.id)
+  const userIndex = meetings.findIndex(m => m.id === userId)
+  if (userIndex === -1){
+    return res.status(404).json({error: 'Meeting Not Found'})
+  }
+})
 module.exports = app

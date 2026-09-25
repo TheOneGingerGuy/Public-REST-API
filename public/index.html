@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Meeting Tracker</h1>
+        </div>
+        <button class = "border-2 border-[#6495ED]/[0.1] rounded-[2vw] hover:border-pink-500 transition-color duration-300" class="newBtn">New Meeting</button>
+    </header>
+    <main>
+        <div>
+            <div>
+                <button class = "border-2 border-[#6495ED]/[0.1] rounded-[2vw] hover:border-pink-500 transition-color duration-300">All</button>
+                <button class = "border-2 border-[#6495ED]/[0.1] rounded-[2vw] hover:border-pink-500 transition-color duration-300">Upcoming</button>
+                <button class = "border-2 border-[#6495ED]/[0.1] rounded-[2vw] hover:border-pink-500 transition-color duration-300">Finished</button>
+                <input id="search" type="search" placeholder="Search Meetings" class="border-2 border-[#6495ED]/[0.1] rounded-[2vw] hover:border-pink-500 transition-color duration-300">
+            </div>
+        </div>
+        <p id ="messagePopUp" hidden></p>
+        <ul id="meetingList"></ul>
+        <p id="empty" hidden>No Meetings Click "New Meeting to add one</p>
+    </main>
+
+</body>
+</html>

@@ -4,7 +4,7 @@ const app = require('./app')
 
 async function start() {
     await connectDatabase()
-    const server = app.listen(port,()=> console.log(`Listening on Port: ${port}`))
+    const server = app.listen(port,()=> console.log(`Server running at http://localhost:${port}`))
 }
 start()
 
