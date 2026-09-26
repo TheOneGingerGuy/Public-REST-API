@@ -3,7 +3,7 @@ const resourceRoutes = require('./resource.routes')
 const router = express.Router()
 
 router.get('/health', (req,res)=>{
-    res.status(200).json({status:'ok'})
+    res.status(200).json({success: true, data:{status:'ok'}})
 })
 
 router.use('/meetings', resourceRoutes)
