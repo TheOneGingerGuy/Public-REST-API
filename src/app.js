@@ -13,7 +13,8 @@ const meetingSchema = new mongoose.Schema({
     max:[()=> new Date(Date.now() + 14 * 24 * 60 * 60 * 1000), 'Date canot be more than 2 weeks away']
   },
   status: { type: String, default: 'Upcoming' },
-  meetingFinishedAt: { type: Date, default: null }
+  meetingFinishedAt: { type: Date, default: null },
+  capacity: {type: Number, required: true}
 }, { timestamps: true })
 
 const Meeting = mongoose.model("Meeting", meetingSchema)
@@ -24,12 +25,12 @@ let meetings = [{}]
 
 let nextId = 1
 
-app.get('/health', (req, res) => {
+app.get('api/v1/health', (req, res) => {
   res.status(200).json({ status: 'ok' })
 })
 
 // GET all meetings
-app.get('/meetings', async (req, res) => {
+app.get('/api/v1', async (req, res) => {
   try {
     const meetings = await Meeting.find({})
     res.status(200).json(meetings)
@@ -39,7 +40,7 @@ app.get('/meetings', async (req, res) => {
 })
 
 // GET one meeting
-app.get('/meetings/:id', async (req, res) => {
+app.get('/api/v1/:id', async (req, res) => {
   try {
     const meeting = await Meeting.findOne({ id: req.params.id })
     if (!meeting) {
@@ -52,7 +53,7 @@ app.get('/meetings/:id', async (req, res) => {
 })
 
 // CREATE meeting
-app.post('/meetings', async (req, res) => {
+app.post('/api/v1', async (req, res) => {
   try {
     const meeting = await Meeting.create({ id: nextId++, ...req.body })
     res.status(201).json(meeting)
@@ -62,7 +63,7 @@ app.post('/meetings', async (req, res) => {
 })
 
 // UPDATE meeting
-app.patch('/meetings/:id', async (req, res) => {
+app.patch('/api/v1/:id', async (req, res) => {
   try {
     const meeting = await Meeting.findOneAndUpdate(
       { id: req.params.id },
@@ -79,7 +80,7 @@ app.patch('/meetings/:id', async (req, res) => {
 })
 
 // DELETE meeting
-app.delete('/meetings/:id', async (req, res) => {
+app.delete('/api/v1/:id', async (req, res) => {
   try {
     const meeting = await Meeting.findOneAndDelete({ id:req.params.id })
     if (!meeting) {
@@ -91,11 +92,19 @@ app.delete('/meetings/:id', async (req, res) => {
   }
 })
 // PUT
-app.put('/meetings/:id',(req,res)=>{
-  const userId = parseInt(req.params.id)
-  const userIndex = meetings.findIndex(m => m.id === userId)
-  if (userIndex === -1){
-    return res.status(404).json({error: 'Meeting Not Found'})
+app.put('/api/v1/:id', async (req,res)=>{
+  try{
+    const meeting = await Meeting.findOneAndReplace(
+      {id: req.params.id},
+      {id: parseInt(req.params.id), ...req.body},
+      {new: true, overwrite: true, runValidators: true}
+    )
+    if (!meeting){
+      return res.status(404).json({error: "Meeting not Found"})
+    }
+    res.status(200).json(meeting)
+  } catch(error) {
+    res.status(500).json({error: error.message})
   }
 })
 module.exports = app

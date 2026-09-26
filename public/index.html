@@ -4,28 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meeting Tracker</title>
+    <link rel="stylesheet" href="./style.css">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
+<body class = "bg-[#001540]">
     <header>
-        <div>
-            <h1>Meeting Tracker</h1>
+        <div class = "flex flex-row bg-[#00224b] text-white p-8 border-b-3 border-[#001B3A] drop-shadow-lg mb-6">
+            <h1 class="text-xl">Meeting Tracker</h1>
+            <button class = " text-xl border-2 border-[#001B3A] bg-[#001B3A] rounded-full hover:drop-shadow-md transition duration-300 ml-auto newBtn p-2">New Meeting</button>
         </div>
-        <button class = "border-2 border-[#6495ED]/[0.1] rounded-[2vw] hover:border-pink-500 transition-color duration-300" class="newBtn">New Meeting</button>
     </header>
     <main>
-        <div>
-            <div>
-                <button class = "border-2 border-[#6495ED]/[0.1] rounded-[2vw] hover:border-pink-500 transition-color duration-300">All</button>
-                <button class = "border-2 border-[#6495ED]/[0.1] rounded-[2vw] hover:border-pink-500 transition-color duration-300">Upcoming</button>
-                <button class = "border-2 border-[#6495ED]/[0.1] rounded-[2vw] hover:border-pink-500 transition-color duration-300">Finished</button>
-                <input id="search" type="search" placeholder="Search Meetings" class="border-2 border-[#6495ED]/[0.1] rounded-[2vw] hover:border-pink-500 transition-color duration-300">
+        <div class="flex justify-center">
+            <div class = "flex flex-row text-white gap-2 items-center">
+                <button class = "border-2 border-[#6495ED]/[0.1] rounded-[2vw] hover:border-pink-500 transition-color duration-300 flex p-2 bg-[#00224B]">All</button>
+                <button class = "border-2 border-[#6495ED]/[0.1] rounded-[2vw] hover:border-pink-500 transition-color duration-300 flex p-2 bg-[#00224B]">Upcoming</button>
+                <button class = "border-2 border-[#6495ED]/[0.1] rounded-[2vw] hover:border-pink-500 transition-color duration-300 flex p-2 bg-[#00224B]">Finished</button>
+                <input id="search" type="search" placeholder="Search Meetings" class="border-2 border-[#6495ED]/[0.1] rounded-[2vw] hover:border-pink-500 transition-color duration-300 flex p-2 bg-[#00224B]">
             </div>
         </div>
-        <p id ="messagePopUp" hidden></p>
-        <ul id="meetingList"></ul>
-        <p id="empty" hidden>No Meetings Click "New Meeting to add one</p>
+            <p id ="messagePopUp" hidden></p>
+            <ul id="meetingList"><ul>
+            <p id="empty" hidden>No Meetings Click "New Meeting to add one</p>
     </main>
-
 </body>
 </html>

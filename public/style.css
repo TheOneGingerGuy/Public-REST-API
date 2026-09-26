@@ -1,0 +1,7 @@
+@font-face {
+    font-family: nerdFont;
+    src: url(../0xProtoNerdFontPropo-Regular.ttf);
+}
+header{
+    font-family: nerdFont;
+}
