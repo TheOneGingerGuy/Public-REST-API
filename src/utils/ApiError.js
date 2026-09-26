@@ -1,4 +1,4 @@
-class ApiError extends error{
+class ApiError extends Error{
     constructor(statusCode, message){
         super(message)
         this.name = 'ApiError'
