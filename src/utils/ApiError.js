@@ -1,11 +1,15 @@
-class ApIError extends error{
-    constructor(statusCode, message, details = null){
+class ApiError extends error{
+    constructor(statusCode, message){
         super(message)
+        this.name = 'ApiError'
         this.statusCode = statusCode
-        this.details = details
-        this.isOperational = true
-        Error.captureStackTrace(this,this.constructor)
+    }
+    static badRequest(message = 'Bad Request'){
+        return new ApiError(400, message)
+    }
+    static notFound(message = 'Not Found'){
+        return new ApiError(404, message)
     }
 }
 
-module.exports = ApIError
+module.exports = ApiError
