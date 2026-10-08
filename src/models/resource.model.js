@@ -14,12 +14,12 @@ const meetingSchema = new mongoose.Schema({
   status: { type: String, default: 'Upcoming' },
   meetingFinishedAt: { type: Date, default: null },
   capacity: {type: Number, required: true},
-
   createdBy:{
     type: 'objectId',
     ref: 'User',
     default: null
-  }
+  },
+  deletedAt:{type: Date,default: null}
 }, { timestamps: true })
 
 module.exports = mongoose.model('Meeting', meetingSchema)

@@ -1,5 +1,6 @@
 const Meeting = require('../models/resource.model')
 const ApiError = require('../utils/ApiError')
+const NOT_DELETED = {deletedAt: null}
 
 function removeProtectedFields(data = {}) {
     const {id, _id, createdAt, updatedAt, ...rest} = data
@@ -50,7 +51,11 @@ async function replaceMeeting(id, data) {
 }
 
 async function deleteMeeting(id) {
-    const meeting = await Meeting.findOneAndDelete({id})
+    const meeting = await Meeting.findOneAndUpdate(
+        {id, ...NOT_DELETED},
+        {deletedAt: new Date()},
+        {returnDocument: 'after'}
+    )
     if (!meeting) throw ApiError.notFound('Meeting Not Found')
 }
 module.exports = {
