@@ -1,5 +1,7 @@
 const express = require('express')
 const resourceRoutes = require('./resource.routes')
+const authRoutes = require ('./auth.routes')
+
 const router = express.Router()
 
 router.get('/health', (req,res)=>{
@@ -7,5 +9,6 @@ router.get('/health', (req,res)=>{
 })
 
 router.use('/meetings', resourceRoutes)
+router.use('/auth', authRoutes)
 
 module.exports = router

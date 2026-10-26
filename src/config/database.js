@@ -3,7 +3,7 @@ const {mongoUri} = require('./env')
 
 let listenersAttached = false
 
-function acttachListeners(){
+function attachListeners(){
     if(listenersAttached) return;
     listenersAttached = true
     
@@ -20,7 +20,7 @@ function acttachListeners(){
 }
 async function connectDatabase(uri = mongoUri){
     mongoose.set('strictQuery', true)
-    acttachListeners()
+    attachListeners()
 
     try {
         await mongoose.connect(uri,{
