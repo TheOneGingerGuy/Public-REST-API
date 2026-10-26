@@ -1,4 +1,5 @@
 const meetingService = require('../services/resource.service')
+const {parsePagination, parseSort, buildMeta, buildPlantFilter} = require('../utils/queryFeatures.js')
 
 async function getAllMeetings(req,res) {
     const meetings = await meetingService.getAllMeetings()

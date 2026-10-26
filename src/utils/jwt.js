@@ -1,4 +1,4 @@
-const jwt = require('jwt')
+const jwt = require('jsonwebtoken')
 const { jwtSecret, jwtExpiresIn } = require('../config/env') 
 const ApiError = require('./ApiError')
 

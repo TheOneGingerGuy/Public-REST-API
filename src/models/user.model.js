@@ -28,7 +28,7 @@ const userSchema = new mongoose.Schema(
         role: {
             type:String,
             enum: {values: ROLE_VALUES, message: `{Value} is not a valid role`},
-            default: ROLES.user
+            default:ROLES.USER
         }
     },{
         timestamps: true,

@@ -5,7 +5,7 @@ const LOCATIONS = Object.freeze([
 ])
 
 const MEETING_STATUS = Object.freeze([
-    'Upcoming', 'Finsished', 'Cancelled'
+    'Upcoming', 'Finished', 'Cancelled'
 ])
 
 const MEETING_STATUSES = Object.freeze([Object.values(MEETING_STATUS)])
@@ -18,7 +18,7 @@ const PAGINATION = Object.freeze({
     DEFAULT_PAGE: 1, DEFAULT_LIMIT: 200, MAX_LIMIT: 100
 })
 
-const API_PERFIX = '/api/v1'
+const API_PREFIX = '/api/v1'
 
 const ROLES = Object.freeze({USER: 'user', ADMIN: 'admin'})
 const ROLE_VALUES = Object.freeze(Object.values(ROLES))
@@ -31,4 +31,4 @@ const AUTH = Object.freeze({
 
 const DEFAULT_SORT = Object.freeze({createdAt: -1})
 
-module.exports = {LOCATIONS, MEETING_STATUS, MEETING_STATUSES, SORTABLE_FIELDS, PAGINATION, API_PERFIX, ROLE_VALUES, AUTH, DEFAULT_SORT}
+module.exports = {LOCATIONS, MEETING_STATUS, MEETING_STATUSES, SORTABLE_FIELDS, PAGINATION, API_PREFIX, ROLE_VALUES, AUTH, DEFAULT_SORT, ROLES}
